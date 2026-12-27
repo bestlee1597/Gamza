@@ -1,0 +1,324 @@
+/* =========================================================
+   감자 (Gamza) Shared Design System & Tokens
+   Warm Potato-Brown Base with Bright Yellow Point Accents
+   ========================================================= */
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+:root {
+  /* Bright Yellow Point Accents (CTAs & Highlights) */
+  --color-primary: #FFD233;        /* Bright eye-catching potato-butter yellow */
+  --color-primary-hover: #FFC414;  /* Deeper golden yellow on hover */
+  --color-primary-active: #F2B200; /* Pressed golden yellow */
+  --color-primary-border: #E5AF0C; /* Crisp edge on light surfaces */
+  --color-primary-soft: #FFF4C4;   /* Soft butter-yellow tint */
+  --color-primary-soft-hover: #FFE999;
+
+  /* Warm Potato-Brown Brand & Supporting Accents */
+  --color-brown: #7A4E28;          /* Roasted potato skin brown */
+  --color-brown-dark: #4E3118;     /* Deep potato brown for text & brand */
+  --color-brown-soft: #EFE3D3;     /* Soft toasted brown tint */
+  --color-accent: #D99B26;         /* Golden amber accent */
+  --color-accent-warm: #FFE066;    /* Warm yellow highlight */
+
+  /* Surfaces & Backgrounds */
+  --color-bg: #F8F3EB;             /* Warm toasted-cream brown bg */
+  --color-surface: #FFFFFF;        /* Card & modal surface */
+  --color-surface-muted: #F1E9DD;  /* Input & subtle warm brown surface */
+  --color-surface-hover: #EAE0D0;
+
+  /* Text */
+  --color-text: #2B211B;           /* Deep espresso */
+  --color-text-secondary: #665344; /* Warm brown taupe */
+  --color-text-muted: #917E6E;     /* Subtle warm caption */
+  --color-text-on-primary: #2B211B;/* High-contrast espresso on bright yellow */
+
+  /* Borders & Dividers */
+  --color-border: #E4D7C5;
+  --color-border-strong: #CEBCA4;
+
+  /* Status Badge Colors (판매중 / 예약중 / 거래 완료) */
+  --status-selling-bg: #E7F5EC;
+  --status-selling-text: #1E6F43;
+  --status-selling-border: #BDE4CB;
+
+  --status-reserved-bg: #FFF3DC;
+  --status-reserved-text: #9E5A00;
+  --status-reserved-border: #F5D79B;
+
+  --status-sold-bg: #EFECE8;
+  --status-sold-text: #6E655E;
+  --status-sold-border: #D9D2CA;
+
+  /* Typography */
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.375rem;   /* 22px */
+  --text-2xl: 1.625rem;  /* 26px */
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(43, 33, 27, 0.05);
+  --shadow-sm: 0 2px 8px rgba(43, 33, 27, 0.06);
+  --shadow-md: 0 8px 24px rgba(43, 33, 27, 0.09);
+  --shadow-lg: 0 18px 48px rgba(43, 33, 27, 0.16);
+
+  /* Layout */
+  --container-max: 1120px;
+  --header-height: 68px;
+  --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Shared Container */
+.gamza-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .gamza-container {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 42px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-brown-dark);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(255, 210, 51, 0.45);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary-border);
+  color: var(--color-text-on-primary);
+  font-weight: 700;
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-border);
+}
+
+.btn-primary:active {
+  background-color: var(--color-primary-active);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-brown);
+}
+
+.btn-soft {
+  background-color: var(--color-primary-soft);
+  color: var(--color-brown-dark);
+  border-color: rgba(229, 175, 12, 0.45);
+}
+
+.btn-soft:hover {
+  background-color: var(--color-primary-soft-hover);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn-ghost:hover {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.btn-lg {
+  height: 48px;
+  padding: 0 var(--space-6);
+  font-size: var(--text-base);
+  border-radius: var(--radius-md);
+}
+
+/* Shared Status Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.status-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.status-badge--selling {
+  background-color: var(--status-selling-bg);
+  color: var(--status-selling-text);
+  border-color: var(--status-selling-border);
+}
+
+.status-badge--reserved {
+  background-color: var(--status-reserved-bg);
+  color: var(--status-reserved-text);
+  border-color: var(--status-reserved-border);
+}
+
+.status-badge--sold {
+  background-color: var(--status-sold-bg);
+  color: var(--status-sold-text);
+  border-color: var(--status-sold-border);
+}
+
+/* Shared Form Controls */
+.field-input,
+.field-select,
+.field-textarea {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.field-input::placeholder,
+.field-textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.field-input:focus,
+.field-select:focus,
+.field-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary-border);
+  box-shadow: 0 0 0 3px rgba(255, 210, 51, 0.35);
+}
+
+/* Screen Visibility Utility */
+.is-hidden {
+  display: none !important;
+}
+
+/* Toast Notification */
+.gamza-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(16px);
+  background-color: var(--color-text);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 210, 51, 0.35);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 200ms ease, transform 200ms ease;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.gamza-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
